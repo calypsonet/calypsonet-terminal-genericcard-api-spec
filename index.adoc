@@ -485,10 +485,14 @@ of the API. It is provided as a single instance whose accessors each return a fr
 | Name       | `GenericCardSelectionExtension`
 | Kind       | Interface
 | Namespace  | `genericcard`
-| Extends    | `CardSelectionExtension` (<<ref_cna_tr,CNA-TR-API>>)
+| Extends    | `IsoCardSelectionExtension` (<<ref_cna_tr,CNA-TR-API>>)
 | Since      | 1.0
-| Purpose    | Extends the `CardSelectionExtension` interface defined by the *Terminal Reader API* to expose a way to declare additional successful status words for the *Select Application* APDU. An instance is obtained via <<op_GenericCardApiFactory_createGenericCardSelectionExtension,`GenericCardApiFactory.createGenericCardSelectionExtension`>>.
+| Purpose    | Extends the `IsoCardSelectionExtension` interface defined by the *Terminal Reader API* to expose a way to declare additional successful status words for the *Select Application* APDU. An instance is obtained via <<op_GenericCardApiFactory_createGenericCardSelectionExtension,`GenericCardApiFactory.createGenericCardSelectionExtension`>>.
 |===
+
+Being an `IsoCardSelectionExtension`, it is paired with an `IsoCardSelector` by the
+`prepareIsoSelectionCase` operation of the selection managers of the <<ref_cna_tr,CNA-TR-API>>, the
+selection being performed by a *Select Application* command.
 
 [[op_GenericCardSelectionExtension_addSuccessfulStatusWord]]
 ===== Add Successful Status Word
