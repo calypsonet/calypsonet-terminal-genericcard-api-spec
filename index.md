@@ -17,7 +17,7 @@ versions:
         size: "1.3 MB"
       pdf:
         name: "261028-SP-CNATerminalAPI-GenericCard_v2.0.0-SNAPSHOT.pdf"
-        size: "735 kB"
+        size: "736 kB"
   - version: "2.0.0"
     status: stable
     files:
