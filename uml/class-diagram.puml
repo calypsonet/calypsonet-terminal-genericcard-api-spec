@@ -93,7 +93,7 @@ package "terminal.genericcard" as root {
         +<color:blue>prepareCommandWithMaxDuration(commandId: Int, apdu: ByteArray, maxDurationUs: Long) → Self
 
         +<color:blue>getLastExecutionResponses() → List<ByteArray>
-        +<color:blue>getLastExecutionResponse(commandId: Int) → ByteArray?
+        +<color:blue>lastExecutionResponse(commandId: Int) → ByteArray?
     }
 }
 

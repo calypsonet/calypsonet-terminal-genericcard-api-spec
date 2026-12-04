@@ -218,6 +218,18 @@ as-is in the UML class diagram (<<sec_class_diagram>>).
 A name denoting a Boolean states a predicate, never a noun: `is...` for a state or a quality of the subject,
 `has...` for the presence of something, and `should...` for an instruction given to the implementation.
 
+A predicate that answers for a capability distinguishes two questions: `...Supported` states a capability
+that the product or the application declares, while `...Available` states that the capability can be used in
+the present context.
+
+An accessor names what it gives, and never carries a `get` prefix: a parameterless one is a property, and a
+parameterised one is an operation whose name states what it returns. An operation that is not an accessor
+names its act.
+
+An SPI type of a public API carries no `Spi` suffix: its namespace and its name already state the role. The
+suffix is reserved for the internal and contract APIs, where it distinguishes the side one implements from
+the side one calls.
+
 ==== Data types
 
 The following type names, whose notation is inspired by the Kotlin language, are used in operation signatures
@@ -275,6 +287,18 @@ Each operation defined in this document is described by a table of the form:
 | Errors         | A list of error conditions a correct caller must handle, each mapped to a specific error type.
 | See also       | Cross-references to related operations or types, each a hyperlink to the corresponding table. Present only when applicable.
 |===
+
+==== Presentation order
+
+Within a `===` section, types are presented in the alphabetical order of their names.
+
+Within a type, the order follows the form of the presentation:
+
+* *properties* are presented in a single table, in the order of the UML class diagram
+  (<<sec_class_diagram>>), grouped by subject. A table is read as a whole, so the grouping is what informs the
+  reader, and the diagram and this document therefore present the same members in the same order;
+* *operations* are presented each in its own section, in the alphabetical order of their names, a run of
+  sections being navigated by scrolling rather than taken in at a glance.
 
 ==== Operation contracts
 
@@ -541,23 +565,6 @@ resolution of the measurement depending on the implementation) used to
 control the APDU exchange execution time at the individual-command level -- for example to detect a relay
 attack.
 
-[[op_GenericCardTransactionManager_getLastExecutionResponse]]
-===== Get Last Execution Response
-
-[cols="^.^1h,.^5", grid=rows, frame=all]
-|===
-| Signature      | `getLastExecutionResponse(commandId: Int) -> ByteArray?`
-| Since          | 2.0
-| Description
-| Returns the response of the command identified by `commandId`. If several prepared commands share the same
-  identifier, the response of the *last* matching command is returned. The value returned for a given identifier
-  is the same as the corresponding element of `getLastExecutionResponses`.
-| Parameters     | `commandId` -- the application-supplied identifier of the command whose response is requested.
-| Returns        | The non-empty response bytes, or `null` if no command with the supplied identifier produced a response.
-| Pre-conditions | *Argument* -- every parameter is non-`null`.
-| Errors         | None.
-|===
-
 [[op_GenericCardTransactionManager_getLastExecutionResponses]]
 ===== Get Last Execution Responses
 
@@ -573,6 +580,23 @@ attack.
   until `processCommands()` is called again, at which point it is replaced by the new set of responses.
 | Returns        | A `List<ByteArray>` representing the command responses, in the order in which the commands were sent; empty if no command has been executed.
 | Pre-conditions | None.
+| Errors         | None.
+|===
+
+[[op_GenericCardTransactionManager_lastExecutionResponse]]
+===== Last Execution Response
+
+[cols="^.^1h,.^5", grid=rows, frame=all]
+|===
+| Signature      | `lastExecutionResponse(commandId: Int) -> ByteArray?`
+| Since          | 2.0
+| Description
+| Returns the response of the command identified by `commandId`. If several prepared commands share the same
+  identifier, the response of the *last* matching command is returned. The value returned for a given identifier
+  is the same as the corresponding element of `getLastExecutionResponses`.
+| Parameters     | `commandId` -- the application-supplied identifier of the command whose response is requested.
+| Returns        | The non-empty response bytes, or `null` if no command with the supplied identifier produced a response.
+| Pre-conditions | *Argument* -- every parameter is non-`null`.
 | Errors         | None.
 |===
 
@@ -603,7 +627,7 @@ attack.
 | Since          | 2.0
 | Description
 | Prepares an APDU command with an application-supplied identifier. The identifier MAY later be used to retrieve
-  the corresponding response via <<op_GenericCardTransactionManager_getLastExecutionResponse,`getLastExecutionResponse`>>.
+  the corresponding response via <<op_GenericCardTransactionManager_lastExecutionResponse,`lastExecutionResponse`>>.
 | Parameters
 | `commandId`  -- the application-supplied identifier of this command. +
   `apdu`       -- a non-empty `ByteArray` containing the raw APDU command.
