@@ -272,6 +272,24 @@ The *Purpose* row states, in one or two sentences, the responsibility of the typ
 obtained. It is meant to be scanned, not read: any content that requires structure or depth -- rules, lists,
 notes, value tables or examples -- is placed as prose below the table.
 
+==== Property tables
+
+The properties of a type -- its members read without an argument -- are gathered in a single table, whose
+columns are:
+
+[cols="^.^1h,.^5", grid=rows, frame=all]
+|===
+| Name        | The property's normalized name.
+| Type        | The property's data type.
+| Default     | The value the property takes when the application leaves it unset. Present only for a *Data* type, whose properties are set by the application when it builds the instance.
+| Since       | The version of the API in which the property was introduced.
+| Description | A normative description of the value the property reads.
+|===
+
+A property has neither parameter nor pre-condition, and raises no error: reading it is always legitimate, and
+the absence of a value is carried by the type, a nullable property reading `null`. An accessor that cannot
+answer under those terms is an operation, and is described by an operation table.
+
 ==== Operation tables
 
 Each operation defined in this document is described by a table of the form:
@@ -292,7 +310,11 @@ Each operation defined in this document is described by a table of the form:
 
 Within a `===` section, types are presented in the alphabetical order of their names.
 
-Within a type, the order follows the form of the presentation:
+Within a type, the blocks follow one another in this order: the identity table, the prose that extends it, the
+properties, then the operations. The prose states what the type is and how an instance is obtained, which the
+reader needs before the list of members.
+
+The order within each block follows the form of the presentation:
 
 * *properties* are presented in a single table, in the order of the UML class diagram
   (<<sec_class_diagram>>), grouped by subject. A table is read as a whole, so the grouping is what informs the
@@ -565,22 +587,18 @@ resolution of the measurement depending on the implementation) used to
 control the APDU exchange execution time at the individual-command level -- for example to detect a relay
 attack.
 
-[[op_GenericCardTransactionManager_getLastExecutionResponses]]
-===== Get Last Execution Responses
-
-[cols="^.^1h,.^5", grid=rows, frame=all]
+[cols="^.^1,^.^1,^.^1,.^5", options="header"]
 |===
-| Signature      | `getLastExecutionResponses() -> List<ByteArray>`
-| Since          | 2.0
-| Description
-| Returns the responses collected during the last call to `processCommands()`, in the order in which the
-  commands were prepared.
+| Name | Type | Since | Description
 
-  This operation does not alter the internal state of the manager: the list of responses remains available
-  until `processCommands()` is called again, at which point it is replaced by the new set of responses.
-| Returns        | A `List<ByteArray>` representing the command responses, in the order in which the commands were sent; empty if no command has been executed.
-| Pre-conditions | None.
-| Errors         | None.
+| [[prop_GenericCardTransactionManager_lastExecutionResponses]] `lastExecutionResponses`
+| `List<ByteArray>`
+| 2.0
+a| The responses collected during the last call to `processCommands()`, in the order in which the commands were
+prepared; empty if no command has been executed.
+
+Reading this property does not alter the internal state of the manager: the list remains available until
+`processCommands()` is called again, at which point it is replaced by the new set of responses.
 |===
 
 [[op_GenericCardTransactionManager_lastExecutionResponse]]
@@ -593,7 +611,8 @@ attack.
 | Description
 | Returns the response of the command identified by `commandId`. If several prepared commands share the same
   identifier, the response of the *last* matching command is returned. The value returned for a given identifier
-  is the same as the corresponding element of `getLastExecutionResponses`.
+  is the same as the corresponding element of
+  <<prop_GenericCardTransactionManager_lastExecutionResponses,`lastExecutionResponses`>>.
 | Parameters     | `commandId` -- the application-supplied identifier of the command whose response is requested.
 | Returns        | The non-empty response bytes, or `null` if no command with the supplied identifier produced a response.
 | Pre-conditions | *Argument* -- every parameter is non-`null`.
