@@ -90,11 +90,11 @@ package "terminal.genericcard" as root {
     interface "«<back:yellow><color:blue>IsoCardTransactionManager</color></back>»\n<color:blue>GenericCardTransactionManager" as GenericCardTransactionManager <<blue>> {
         +<color:blue>val lastExecutionResponses: List<ByteArray>
 
+        +<color:blue>lastExecutionResponse(commandId: Int) → ByteArray?
+
         +<color:blue>prepareCommand(apdu: ByteArray) → Self
         +<color:blue>prepareCommandWithId(commandId: Int, apdu: ByteArray) → Self
         +<color:blue>prepareCommandWithMaxDuration(commandId: Int, apdu: ByteArray, maxDurationUs: Long) → Self
-
-        +<color:blue>lastExecutionResponse(commandId: Int) → ByteArray?
     }
 }
 
